@@ -1,7 +1,19 @@
+
 {
+  "deno.enable": true,
+  "deno.enablePaths": [
+    "./supabase/functions"
+  ],
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "source.organizeImports": "explicit",
     "source.sortMembers": "explicit"
+  },
+  "json.schemaDownload.trustedDomains": {
+    "supabase.com": true
+  },
+  "deno.lint": true,
+  "[typescript]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
   }
 }
