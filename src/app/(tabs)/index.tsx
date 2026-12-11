@@ -1,18 +1,17 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useState } from "react";
 import {
   View,
-  Text,
   ScrollView,
   StyleSheet,
   TouchableOpacity,
   ActivityIndicator,
-  Alert,
 } from "react-native";
+import { Text, Alert } from '../../components/besar';
 import { StatusBar } from "expo-status-bar";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Ionicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { supabase } from "../../lib/supabase";
 
 const COLORS = {
@@ -51,9 +50,11 @@ export default function HomeScreen() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("Home");
 
-  useEffect(() => {
-    loadDashboard();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      loadDashboard();
+    }, [])
+  );
 
   const loadDashboard = async () => {
     try {
@@ -153,11 +154,6 @@ export default function HomeScreen() {
 
   const quickMenus = [
     {
-      title: "Penjualan",
-      icon: "cart-outline" as const,
-      color: COLORS.green,
-    },
-    {
       title: "Pemasukan",
       icon: "add-circle-outline" as const,
       color: COLORS.green,
@@ -193,8 +189,6 @@ export default function HomeScreen() {
     return new Date(date).toLocaleString("id-ID", {
       day: "2-digit",
       month: "short",
-      hour: "2-digit",
-      minute: "2-digit",
     });
   };
 
@@ -298,6 +292,26 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* TOMBOL PENJUALAN */}
+        <TouchableOpacity
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 12,
+            minHeight: 68,
+            borderRadius: 20,
+            marginTop: 16,
+            backgroundColor: COLORS.green,
+          }}
+          onPress={() => router.push("/sales" as never)}
+        >
+          <Ionicons name="cart-outline" size={28} color="#FFFFFF" />
+          <Text style={{ color: "#FFFFFF", fontSize: 18, fontWeight: "800" }}>
+            Catat Penjualan
+          </Text>
+        </TouchableOpacity>
+
         {/* QUICK MENU */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>Menu Utama</Text>
@@ -375,38 +389,6 @@ export default function HomeScreen() {
         </TouchableOpacity>
 
         {/* RECIPE MANAGEMENT */}
-        <TouchableOpacity
-          style={styles.recipeCard}
-          onPress={() => router.push("/recipes" as never)}
-        >
-          <View style={styles.recipeIcon}>
-            <Ionicons
-              name="restaurant-outline"
-              size={25}
-              color={COLORS.green}
-            />
-          </View>
-
-          <View style={{ flex: 1 }}>
-            <Text style={styles.recipeTitle}>
-              Manajemen Resep
-            </Text>
-
-            <Text style={styles.recipeDescription}>
-              Kelola bahan, resep pentol, dan hitung biaya produksi.
-            </Text>
-
-            <Text style={styles.recipeAction}>
-              Kelola resep →
-            </Text>
-          </View>
-
-          <Ionicons
-            name="chevron-forward"
-            size={20}
-            color={COLORS.green}
-          />
-        </TouchableOpacity>
 
         {/* TRANSACTIONS */}
         <View style={styles.sectionHeader}>

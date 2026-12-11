@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   View,
-  Text,
-  TextInput,
   TouchableOpacity,
   ScrollView,
   StyleSheet,
@@ -11,8 +10,8 @@ import {
   KeyboardAvoidingView,
   Platform,
   Modal,
-  Alert,
 } from 'react-native';
+import { Text, TextInput, Alert } from '../components/besar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
@@ -77,6 +76,7 @@ function withTimeout<T>(
 }
 
 export default function AIScreen() {
+  const insets = useSafeAreaInsets();
   const [messages, setMessages] = useState<Message[]>([welcomeMessage]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -359,21 +359,21 @@ const sendMessage = async (question?: string) => {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={undefined}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 10 : 0}
     >
-      <StatusBar barStyle="light-content" />
+      <StatusBar barStyle="dark-content" />
 
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={22} color="#111C2E" />
         </TouchableOpacity>
 
         <View style={styles.avatar}>
-          <Ionicons name="sparkles" size={23} color="#D6B56D" />
+          <Ionicons name="sparkles" size={23} color="#0F7A55" />
         </View>
 
         <View style={{ flex: 1 }}>
@@ -388,7 +388,7 @@ const sendMessage = async (question?: string) => {
             disabled={loading}
             accessibilityLabel="Percakapan baru"
           >
-            <Ionicons name="add" size={23} color="#D6B56D" />
+            <Ionicons name="add" size={23} color="#0F7A55" />
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -397,7 +397,7 @@ const sendMessage = async (question?: string) => {
             disabled={loading}
             accessibilityLabel="Riwayat percakapan"
           >
-            <Ionicons name="time-outline" size={22} color="#D6B56D" />
+            <Ionicons name="time-outline" size={22} color="#0F7A55" />
           </TouchableOpacity>
         </View>
       </View>
@@ -410,7 +410,7 @@ const sendMessage = async (question?: string) => {
       >
         <View style={styles.introCard}>
           <View style={styles.introIcon}>
-            <Ionicons name="analytics" size={25} color="#D6B56D" />
+            <Ionicons name="analytics" size={25} color="#0F7A55" />
           </View>
           <Text style={styles.introTitle}>Partner Keuangan Usahamu</Text>
           <Text style={styles.introDescription}>
@@ -430,7 +430,7 @@ const sendMessage = async (question?: string) => {
             >
               {!isUser && (
                 <View style={styles.messageAvatar}>
-                  <Ionicons name="sparkles" size={16} color="#D6B56D" />
+                  <Ionicons name="sparkles" size={16} color="#0F7A55" />
                 </View>
               )}
 
@@ -458,11 +458,11 @@ const sendMessage = async (question?: string) => {
         {loading && (
           <View style={styles.messageRow}>
             <View style={styles.messageAvatar}>
-              <Ionicons name="sparkles" size={16} color="#D6B56D" />
+              <Ionicons name="sparkles" size={16} color="#0F7A55" />
             </View>
             <View style={styles.aiBubble}>
               <View style={styles.typing}>
-                <ActivityIndicator size="small" color="#D6B56D" />
+                <ActivityIndicator size="small" color="#0F7A55" />
                 <Text style={styles.typingText}>AI sedang menganalisis...</Text>
               </View>
             </View>
@@ -480,14 +480,14 @@ const sendMessage = async (question?: string) => {
                 disabled={loading}
               >
                 <Text style={styles.quickText}>{question}</Text>
-                <Ionicons name="arrow-forward" size={17} color="#D6B56D" />
+                <Ionicons name="arrow-forward" size={17} color="#0F7A55" />
               </TouchableOpacity>
             ))}
           </View>
         )}
       </ScrollView>
 
-      <View style={styles.inputArea}>
+      <View style={[styles.inputArea, { paddingBottom: insets.bottom + 10 }]}>
         <TextInput
           style={styles.input}
           placeholder="Tanyakan tentang keuanganmu..."
@@ -508,9 +508,9 @@ const sendMessage = async (question?: string) => {
           disabled={!input.trim() || loading}
         >
           {loading ? (
-            <ActivityIndicator color="#111827" size="small" />
+            <ActivityIndicator color="#FFFFFF" size="small" />
           ) : (
-            <Ionicons name="send" size={19} color="#111827" />
+            <Ionicons name="send" size={19} color="#FFFFFF" />
           )}
         </TouchableOpacity>
       </View>
@@ -539,7 +539,7 @@ const sendMessage = async (question?: string) => {
                 onPress={() => setHistoryVisible(false)}
                 style={styles.closeHistoryButton}
               >
-                <Ionicons name="close" size={23} color="#FFFFFF" />
+                <Ionicons name="close" size={23} color="#111C2E" />
               </TouchableOpacity>
             </View>
 
@@ -547,13 +547,13 @@ const sendMessage = async (question?: string) => {
               style={styles.newConversationButton}
               onPress={startNewConversation}
             >
-              <Ionicons name="add-circle-outline" size={20} color="#111827" />
+              <Ionicons name="add-circle-outline" size={20} color="#FFFFFF" />
               <Text style={styles.newConversationText}>Percakapan Baru</Text>
             </TouchableOpacity>
 
             {historyLoading ? (
               <View style={styles.historyLoading}>
-                <ActivityIndicator color="#D6B56D" size="large" />
+                <ActivityIndicator color="#0F7A55" size="large" />
                 <Text style={styles.historyEmptyText}>Memuat riwayat...</Text>
               </View>
             ) : conversations.length === 0 ? (
@@ -578,7 +578,7 @@ const sendMessage = async (question?: string) => {
                       <Ionicons
                         name="chatbubble-ellipses-outline"
                         size={21}
-                        color="#D6B56D"
+                        color="#0F7A55"
                       />
                       <View style={styles.historyItemText}>
                         <Text
@@ -607,7 +607,7 @@ const sendMessage = async (question?: string) => {
                       <Ionicons
                         name="trash-outline"
                         size={19}
-                        color="#F87171"
+                        color="#C0392B"
                       />
                     </TouchableOpacity>
                   </View>
@@ -624,7 +624,7 @@ const sendMessage = async (question?: string) => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1220',
+    backgroundColor: '#F6F7F9',
   },
   header: {
     flexDirection: 'row',
@@ -632,14 +632,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 55,
     paddingBottom: 16,
-    backgroundColor: '#111C2E',
+    backgroundColor: '#FFFFFF',
     gap: 12,
   },
   backButton: {
     width: 39,
     height: 39,
     borderRadius: 12,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -647,17 +647,17 @@ const styles = StyleSheet.create({
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 16,
     fontWeight: 'bold',
   },
   headerSubtitle: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 11,
     marginTop: 3,
   },
@@ -670,7 +670,7 @@ const styles = StyleSheet.create({
     width: 39,
     height: 39,
     borderRadius: 12,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -682,29 +682,29 @@ const styles = StyleSheet.create({
     paddingBottom: 25,
   },
   introCard: {
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     padding: 18,
     borderRadius: 18,
     marginBottom: 22,
     borderWidth: 1,
-    borderColor: '#2A3B51',
+    borderColor: '#E2E6EB',
   },
   introIcon: {
     width: 43,
     height: 43,
     borderRadius: 14,
-    backgroundColor: '#29384D',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
   },
   introTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 16,
     fontWeight: 'bold',
   },
   introDescription: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     lineHeight: 19,
     marginTop: 7,
@@ -722,7 +722,7 @@ const styles = StyleSheet.create({
     width: 30,
     height: 30,
     borderRadius: 10,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -732,28 +732,28 @@ const styles = StyleSheet.create({
     borderRadius: 16,
   },
   aiBubble: {
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 4,
     maxWidth: '84%',
     padding: 13,
   },
   userBubble: {
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
     borderTopRightRadius: 4,
   },
   aiName: {
-    color: '#D6B56D',
+    color: '#0F7A55',
     fontSize: 11,
     fontWeight: 'bold',
     marginBottom: 7,
   },
   messageText: {
-    color: '#E2E8F0',
+    color: '#334155',
     fontSize: 13,
     lineHeight: 20,
   },
   userMessageText: {
-    color: '#111827',
+    color: '#FFFFFF',
   },
   typing: {
     flexDirection: 'row',
@@ -761,7 +761,7 @@ const styles = StyleSheet.create({
     gap: 9,
   },
   typingText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
   },
   quickSection: {
@@ -769,7 +769,7 @@ const styles = StyleSheet.create({
     marginBottom: 15,
   },
   quickTitle: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     fontWeight: '600',
     marginBottom: 10,
@@ -778,15 +778,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     padding: 14,
     borderRadius: 12,
     marginBottom: 8,
     borderWidth: 1,
-    borderColor: '#29384D',
+    borderColor: '#E2E6EB',
   },
   quickText: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 12,
     flex: 1,
     marginRight: 8,
@@ -797,25 +797,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingTop: 12,
     paddingBottom: 8,
-    backgroundColor: '#111C2E',
+    backgroundColor: '#FFFFFF',
     gap: 9,
   },
   input: {
     flex: 1,
     minHeight: 46,
     maxHeight: 100,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     borderRadius: 14,
     paddingHorizontal: 15,
     paddingVertical: 12,
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 13,
   },
   sendButton: {
     width: 46,
     height: 46,
     borderRadius: 14,
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -823,7 +823,7 @@ const styles = StyleSheet.create({
     opacity: 0.45,
   },
   disclaimer: {
-    backgroundColor: '#111C2E',
+    backgroundColor: '#FFFFFF',
     color: '#64748B',
     fontSize: 10,
     textAlign: 'center',
@@ -835,7 +835,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   historyModal: {
-    backgroundColor: '#111C2E',
+    backgroundColor: '#FFFFFF',
     borderTopLeftRadius: 25,
     borderTopRightRadius: 25,
     padding: 20,
@@ -848,12 +848,12 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   historyTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 19,
     fontWeight: 'bold',
   },
   historySubtitle: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     marginTop: 5,
   },
@@ -861,13 +861,13 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 12,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
   newConversationButton: {
     flexDirection: 'row',
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
     borderRadius: 12,
     padding: 14,
     alignItems: 'center',
@@ -876,7 +876,7 @@ const styles = StyleSheet.create({
     marginBottom: 18,
   },
   newConversationText: {
-    color: '#111827',
+    color: '#FFFFFF',
     fontSize: 13,
     fontWeight: 'bold',
   },
@@ -887,19 +887,19 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   historyEmptyText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     textAlign: 'center',
   },
   historyItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     borderRadius: 13,
     padding: 13,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: '#29384D',
+    borderColor: '#E2E6EB',
   },
   historyItemContent: {
     flex: 1,
@@ -911,12 +911,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   historyItemTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 13,
     fontWeight: '600',
   },
   historyItemDate: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 10,
     marginTop: 5,
   },

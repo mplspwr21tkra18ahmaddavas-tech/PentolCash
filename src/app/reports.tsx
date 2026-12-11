@@ -2,7 +2,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   View,
-  Text,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -10,6 +9,7 @@ import {
   ActivityIndicator,
   RefreshControl,
 } from 'react-native';
+import { Text } from '../components/besar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
@@ -137,14 +137,14 @@ export default function ReportsScreen() {
  return (
     <View style={styles.container}>
       <StatusBar
-  barStyle="light-content"
+  barStyle="dark-content"
 />
       <View style={styles.header}>
         <TouchableOpacity
           style={styles.backButton}
           onPress={() => router.back()}
         >
-          <Ionicons name="arrow-back" size={22} color="#FFFFFF" />
+          <Ionicons name="arrow-back" size={22} color="#111C2E" />
         </TouchableOpacity>
 
         <View style={{ flex: 1 }}>
@@ -155,7 +155,7 @@ export default function ReportsScreen() {
         </View>
 
         <TouchableOpacity onPress={onRefresh} style={styles.refreshButton}>
-          <Ionicons name="refresh" size={21} color="#D6B56D" />
+          <Ionicons name="refresh" size={21} color="#0F7A55" />
         </TouchableOpacity>
       </View>
 
@@ -165,7 +165,7 @@ export default function ReportsScreen() {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={onRefresh}
-            tintColor="#D6B56D"
+            tintColor="#0F7A55"
           />
         }
         contentContainerStyle={styles.content}
@@ -191,7 +191,7 @@ export default function ReportsScreen() {
 
         {loading ? (
           <View style={styles.loading}>
-            <ActivityIndicator size="large" color="#D6B56D" />
+            <ActivityIndicator size="large" color="#0F7A55" />
             <Text style={styles.loadingText}>Memuat laporan...</Text>
           </View>
         ) : (
@@ -212,7 +212,7 @@ export default function ReportsScreen() {
                   <Ionicons
                     name="trending-up"
                     size={19}
-                    color="#36D399"
+                    color="#0F7A55"
                   />
                 </View>
                 <Text style={styles.summaryLabel}>Pemasukan</Text>
@@ -226,7 +226,7 @@ export default function ReportsScreen() {
                   <Ionicons
                     name="trending-down"
                     size={19}
-                    color="#FB7185"
+                    color="#C0392B"
                   />
                 </View>
                 <Text style={styles.summaryLabel}>Pengeluaran</Text>
@@ -393,14 +393,14 @@ function TransactionItem({ item }: { item: Transaction }) {
         style={[
           styles.transactionIcon,
           {
-            backgroundColor: isIncome ? '#12382F' : '#3B202B',
+            backgroundColor: isIncome ? '#E8F6F1' : '#FDECEC',
           },
         ]}
       >
         <Ionicons
           name={isIncome ? 'arrow-down' : 'arrow-up'}
           size={19}
-          color={isIncome ? '#36D399' : '#FB7185'}
+          color={isIncome ? '#0F7A55' : '#C0392B'}
         />
       </View>
 
@@ -419,7 +419,7 @@ function TransactionItem({ item }: { item: Transaction }) {
       <Text
         style={[
           styles.transactionAmount,
-          { color: isIncome ? '#36D399' : '#FB7185' },
+          { color: isIncome ? '#0F7A55' : '#C0392B' },
         ]}
       >
         {isIncome ? '+' : '-'}
@@ -444,7 +444,7 @@ function EmptyState() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0B1220',
+    backgroundColor: '#F6F7F9',
   },
   header: {
     flexDirection: 'row',
@@ -452,24 +452,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingTop: 55,
     paddingBottom: 20,
-    backgroundColor: '#111C2E',
+    backgroundColor: '#FFFFFF',
     gap: 13,
   },
   backButton: {
     width: 42,
     height: 42,
     borderRadius: 14,
-    backgroundColor: '#202D42',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
   headerTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 19,
     fontWeight: 'bold',
   },
   headerSubtitle: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     marginTop: 4,
   },
@@ -477,7 +477,7 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 13,
-    backgroundColor: '#202D42',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -487,7 +487,7 @@ const styles = StyleSheet.create({
   },
   periodRow: {
     flexDirection: 'row',
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     padding: 5,
     borderRadius: 13,
     marginBottom: 18,
@@ -499,36 +499,36 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   periodActive: {
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
   },
   periodText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontWeight: '600',
     fontSize: 13,
   },
   periodTextActive: {
-    color: '#111827',
+    color: '#FFFFFF',
   },
   balanceCard: {
-    backgroundColor: '#172B36',
+    backgroundColor: '#E8F6F1',
     borderRadius: 20,
     padding: 22,
     borderWidth: 1,
-    borderColor: '#285347',
+    borderColor: '#BFE3D4',
     marginBottom: 14,
   },
   balanceLabel: {
-    color: '#A7C8BA',
+    color: '#5F6B7A',
     fontSize: 13,
   },
   balanceValue: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 27,
     fontWeight: 'bold',
     marginTop: 10,
   },
   balanceDescription: {
-    color: '#91B5A7',
+    color: '#5F6B7A',
     fontSize: 12,
     marginTop: 8,
   },
@@ -539,13 +539,13 @@ const styles = StyleSheet.create({
   },
   summaryCard: {
     flex: 1,
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     padding: 15,
     borderRadius: 17,
     minHeight: 120,
   },
   summaryIconIncome: {
-    backgroundColor: '#12382F',
+    backgroundColor: '#E8F6F1',
     width: 34,
     height: 34,
     borderRadius: 11,
@@ -554,7 +554,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   summaryIconExpense: {
-    backgroundColor: '#3B202B',
+    backgroundColor: '#FDECEC',
     width: 34,
     height: 34,
     borderRadius: 11,
@@ -563,34 +563,34 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   summaryLabel: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
   },
   incomeValue: {
-    color: '#36D399',
+    color: '#0F7A55',
     fontSize: 15,
     fontWeight: 'bold',
     marginTop: 7,
   },
   expenseValue: {
-    color: '#FB7185',
+    color: '#C0392B',
     fontSize: 15,
     fontWeight: 'bold',
     marginTop: 7,
   },
   card: {
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     borderRadius: 18,
     padding: 17,
     marginBottom: 18,
   },
   cardTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 16,
     fontWeight: 'bold',
   },
   cardSubtitle: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     marginTop: 6,
     marginBottom: 22,
@@ -604,17 +604,17 @@ const styles = StyleSheet.create({
     marginBottom: 9,
   },
   chartLabel: {
-    color: '#CBD5E1',
+    color: '#334155',
     fontSize: 13,
   },
   chartAmount: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 12,
     fontWeight: '600',
   },
   chartTrack: {
     height: 10,
-    backgroundColor: '#29384D',
+    backgroundColor: '#E8EBF0',
     borderRadius: 10,
     overflow: 'hidden',
   },
@@ -633,7 +633,7 @@ const styles = StyleSheet.create({
   },
   sectionTabs: {
     flexDirection: 'row',
-    backgroundColor: '#172438',
+    backgroundColor: '#FFFFFF',
     borderRadius: 13,
     padding: 5,
     marginBottom: 15,
@@ -645,15 +645,15 @@ const styles = StyleSheet.create({
     borderRadius: 10,
   },
   sectionTabActive: {
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
   },
   sectionTabText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     fontWeight: '600',
   },
   sectionTabTextActive: {
-    color: '#111827',
+    color: '#FFFFFF',
   },
   historyHeader: {
     flexDirection: 'row',
@@ -662,7 +662,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   seeAll: {
-    color: '#D6B56D',
+    color: '#0F7A55',
     fontSize: 12,
     fontWeight: '600',
   },
@@ -671,7 +671,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: '#29384D',
+    borderBottomColor: '#E2E6EB',
     gap: 11,
   },
   transactionIcon: {
@@ -685,12 +685,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   transactionCategory: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 13,
     fontWeight: '600',
   },
   transactionDescription: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 11,
     marginTop: 4,
   },
@@ -712,32 +712,32 @@ const styles = StyleSheet.create({
     flex: 1,
     paddingVertical: 9,
     borderRadius: 9,
-    backgroundColor: '#26364B',
+    backgroundColor: '#E8EBF0',
     alignItems: 'center',
   },
   filterActive: {
-    backgroundColor: '#D6B56D',
+    backgroundColor: '#13966A',
   },
   filterText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 11,
     fontWeight: '600',
   },
   filterTextActive: {
-    color: '#111827',
+    color: '#FFFFFF',
   },
   emptyState: {
     alignItems: 'center',
     paddingVertical: 30,
   },
   emptyTitle: {
-    color: '#FFFFFF',
+    color: '#111C2E',
     fontSize: 14,
     fontWeight: 'bold',
     marginTop: 12,
   },
   emptyDescription: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     fontSize: 12,
     textAlign: 'center',
     marginTop: 6,
@@ -747,7 +747,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   loadingText: {
-    color: '#94A3B8',
+    color: '#5F6B7A',
     marginTop: 12,
   },
 });

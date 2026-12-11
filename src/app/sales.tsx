@@ -1,6 +1,14 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEffect, useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { Alert, Text } from '../components/besar';
 import { supabase } from '../lib/supabase';
 
 type Product = { id: string; name: string; price: number; stock: number };
@@ -8,6 +16,7 @@ type Product = { id: string; name: string; price: number; stock: number };
 const rupiah = (n: number) => 'Rp ' + n.toLocaleString('id-ID');
 
 export default function SalesScreen() {
+  const insets = useSafeAreaInsets();
   const [products, setProducts] = useState<Product[]>([]);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [method, setMethod] = useState('cash');
@@ -56,11 +65,13 @@ export default function SalesScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <TouchableOpacity onPress={() => router.back()}>
-        <Text style={styles.back}>Kembali</Text>
-      </TouchableOpacity>
-      <Text style={styles.title}>Penjualan</Text>
+    <View style={[styles.container, { paddingBottom: insets.bottom + 16 }]}>
+      <View style={styles.header}>
+        <TouchableOpacity style={styles.back} onPress={() => router.back()}>
+          <Ionicons name="arrow-back" size={22} color="#111C2E" />
+        </TouchableOpacity>
+        <Text style={styles.title}>Penjualan</Text>
+      </View>
 
       <ScrollView>
         {products.length === 0 && <Text style={styles.muted}>Belum ada produk. Tambahkan di menu Produk.</Text>}
@@ -96,10 +107,11 @@ export default function SalesScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#FFFFFF', paddingHorizontal: 20, paddingTop: 55, paddingBottom: 30 },
-  back: { fontSize: 16, color: '#555555', paddingVertical: 8 },
-  title: { fontSize: 26, fontWeight: '700', color: '#17233C', marginVertical: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 14, borderBottomWidth: 1, borderColor: '#EEEEEE' },
+  container: { flex: 1, backgroundColor: '#F6F7F9', paddingHorizontal: 20, paddingTop: 52 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 16 },
+  back: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
+  title: { fontSize: 22, fontWeight: '800', color: '#111C2E' },
+  row: { flexDirection: 'row', alignItems: 'center', padding: 16, marginBottom: 10, borderRadius: 18, backgroundColor: '#FFFFFF' },
   name: { fontSize: 17, fontWeight: '600', color: '#17233C' },
   muted: { color: '#666666', marginTop: 4 },
   step: { width: 44, height: 44, borderRadius: 10, backgroundColor: '#EEF1F6', alignItems: 'center', justifyContent: 'center' },

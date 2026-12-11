@@ -8,11 +8,10 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Text, TextInput } from '../components/besar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
@@ -303,7 +302,7 @@ export default function ProductsScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={undefined}
     >
       <StatusBar barStyle="dark-content" />
 
@@ -562,7 +561,7 @@ export default function ProductsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.background },
-  content: { padding: 18, paddingBottom: 40 },
+  content: { padding: 18, paddingTop: 52, paddingBottom: 60 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 22 },
   backButton: {
     width: 42, height: 42, borderRadius: 14,

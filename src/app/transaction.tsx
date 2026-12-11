@@ -3,14 +3,12 @@ import { angkaSaja, ribuan } from '../lib/format';
 import React, { useState } from "react";
 import {
   View,
-  Text,
-  TextInput,
   TouchableOpacity,
   StyleSheet,
   ScrollView,
-  Alert,
   ActivityIndicator,
 } from "react-native";
+import { Text, TextInput, Alert } from '../components/besar';
 import { StatusBar } from "expo-status-bar";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
@@ -266,7 +264,7 @@ export default function TransactionScreen() {
 
         <TextInput
           style={styles.descriptionInput}
-          placeholder="Contoh: Penjualan pentol hari ini"
+          placeholder={type === "income" ? "Contoh: Penjualan pentol hari ini" : "Contoh: Beli gas elpiji"}
           placeholderTextColor="#AAB2BB"
           value={description}
           onChangeText={setDescription}

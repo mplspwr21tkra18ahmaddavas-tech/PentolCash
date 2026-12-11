@@ -1,17 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   StatusBar,
   StyleSheet,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
+import { Alert, Text, TextInput } from '../components/besar';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { supabase } from '../lib/supabase';
@@ -393,7 +391,7 @@ export default function RecipesScreen() {
   return (
     <KeyboardAvoidingView
       style={styles.container}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      behavior={undefined}
     >
       <StatusBar barStyle="dark-content" />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -634,7 +632,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#F5F7F8' },
   loadingScreen: { flex: 1, backgroundColor: '#F5F7F8', alignItems: 'center', justifyContent: 'center' },
   loadingText: { marginTop: 12, color: '#64748B', fontSize: 14 },
-  content: { padding: 18, paddingBottom: 40 },
+  content: { padding: 18, paddingTop: 52, paddingBottom: 60 },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: 20, gap: 12 },
   backButton: { width: 42, height: 42, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center' },
   eyebrow: { color: '#16A078', fontSize: 10, fontWeight: '800', letterSpacing: 1.2 },
